@@ -255,6 +255,10 @@ hermes plugins doctor
 
 Local unit tests and an independent external CQC/QA executor are required for validation. GitHub Actions are not an approved CI executor for this repository. Tests must run against an immutable commit SHA in an isolated environment, with separately retained evidence. Passing tests do not attest to live Hermes dispatch, customer effects or production readiness.
 
+## Public distribution scope
+
+The native plugin does not bundle operator-specific systemd configuration, gateway bridges or desktop runtime-pinning scripts. Such deployment tooling is outside the plugin release boundary; existing operator installations are not modified by this source change.
+
 ## Installation and execution disclosures (catalog rule 13)
 
 - **Network:** The seventeen registered core tools do not send mandatory telemetry or invoke ComfyUI. Hermes workers can contact model providers selected and paid for by the host. Optional ComfyUI client code exists but is not registered as a native tool in this beta.
