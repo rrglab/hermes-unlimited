@@ -1,7 +1,6 @@
 """Self-contained public JustYou signed-binding verifier.
 
-Source: nsolland/justyou protocol/authoritative_binding.py
-Pinned upstream: 8a42c29c4a8dc79ed9fa7af142f28486f0e7ae0c
+Based on the JustYou signed-binding protocol; no private source dependency.
 Only verification keys may be provided at runtime; no private keys shipped.
 """
 from __future__ import annotations

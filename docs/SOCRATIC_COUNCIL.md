@@ -24,7 +24,4 @@ reusable, locally testable decision-support core.
 
 Run: `python -m unittest discover -s tests -p test_socratic_council.py -v`
 
-Related implementations:
-- `nsolland/valo-platform/src/valo_platform/decision_governance/socratic.py`
-- `nsolland/valo-platform/src/valo_platform/decision_governance/council.py`
-- `nsolland/research-factory/factory_runtime/llm_council.py`
+This public adapter is self-contained. Related internal implementations are not dependencies of this repository.

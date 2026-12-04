@@ -1,7 +1,6 @@
 """Bounded Screenplay primary adapter for live-browser demo recording.
 
-Issue #16 (nsolland/hermes-unlimited) fragment: orchestration + verification/
-smoke. The offline deterministic package is the bounded gate.
+The offline deterministic package is the bounded orchestration and verification gate.
 
 The Screenplay adapter is the primary browser adapter for product demos. Its
 orchestration is transport-agnostic: a plain-dict scenario spec is validated,
@@ -12,11 +11,10 @@ offline deterministic path is kept as the bounded fallback so demo packages
 stay reproducible and inspectable without a display or network.
 
 This module deliberately does not duplicate the offline recorder or the demo
-pipeline; both are injected so existing bounded implementations (issue #9,
-fragments 1 + 2) are reused. It only adds the Screenplay orchestration layer
-and its verification/smoke probes.
+pipeline. Both are injected and reused; this module adds the Screenplay
+orchestration layer and its local verification checks.
 
-Behaviour is verified by ``tests/test_screenplay_adapter.py``: scenario spec
+Behaviour is verified by ``tests_optional_media/test_screenplay_adapter.py``: scenario spec
 validation, preflight-without-recording, deterministic pinned package build,
 ffprobe validation, and sanitized log redaction. All checks are offline and
 deterministic; no real browser, display or network is opened by the tests.

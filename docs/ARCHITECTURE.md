@@ -34,7 +34,7 @@ Optional channel, memory, Captain's Bridge, model routing and external execution
 Marketplace, multi-provider federation, enterprise governance add-ons, large-scale analytics.
 
 ## Proof before release
-- Install/validate from a clean public clone on Mac and Acer, using exact commit SHA.
+- Install/validate from a clean public clone on representative approved hosts, using exact commit SHA.
 - Unit and integration tests green locally; no GitHub Actions dependency.
 - Live scoped provider→company→customer→task→result→usage happy path and negative isolation tests.
 - Verify missing/invalid JustYou and missing credentials fail closed.
@@ -47,7 +47,7 @@ Not a Hermes fork, one bespoke managed company, a replacement identity provider,
 
 ## Optional OpenShell isolation and Nebius compute
 
-OpenShell is **not** a new Unlimited authorization provider. The canonical technical transport is maintained in `nsolland/valo-gateway` (PR #111, merged 2026-11-15). It must be invoked from a separately deployed and authorized `ValoGateway` after genuine REHT clearance; this public plugin contains no OpenShell CLI dependency, provider credentials, direct shell execution, or permission to create execution permits. JustYou verifies caller identity and tenant binding, not REHT effect authority. Veritas independently records verified external outcomes; an OpenShell sandbox log or local receipt is not a Veritas proof.
+OpenShell is **not** a new Unlimited authorization provider. The technical transport is maintained outside the public plugin. It must be invoked from a separately deployed and authorized `ValoGateway` after genuine REHT clearance; this public plugin contains no OpenShell CLI dependency, provider credentials, direct shell execution, or permission to create execution permits. JustYou verifies caller identity and tenant binding, not REHT effect authority. Veritas independently records verified external outcomes; an OpenShell sandbox log or local receipt is not a Veritas proof.
 
 A future host integration can pass a verified tenant-scoped request to a separately configured Gateway deployment, which in turn selects a fixed OpenShell sandbox and effect program. A host operator, not the user payload, must pin the gateway profile, sandbox, executable and target capability. Native Hermes Kanban tasks are not execution permits. No direct effect path from Unlimited tools to OpenShell CLI is registered.
 

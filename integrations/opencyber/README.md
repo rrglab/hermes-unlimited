@@ -24,4 +24,4 @@ python -m unittest discover -s integrations/opencyber -p 'test_*.py' -v
 ```
 
 ## Next verification gate
-On Acer: start official beta with strict offline blue-team profile, check image digest, run `opencyber-doctor --json` and `opencyber-mcp --self-test`, read `oc_catalog` (including contract digest), then run a synthetic supplied-file test with no external network. This gate is **not yet completed**.
+On an approved test host: start official beta with strict offline blue-team profile, check image digest, run `opencyber-doctor --json` and `opencyber-mcp --self-test`, read `oc_catalog` (including contract digest), then run a synthetic supplied-file test with no external network. This gate is **not yet completed**.

@@ -19,7 +19,7 @@ Providers serving customer support, analysis, software delivery, operational res
 
 ## Release status — not installed in this public plugin
 
-This page is a **product preview, not release documentation for working public plugin functionality**. As of 15 November 2026, the opt-in workforce adapter exists in private `nsolland/hermes-unlimited-dev` and was tested locally. The released `rrglab/hermes-unlimited` core does **not** ship EmplAI/JACKETS integration, external model attestors, production trusted witnesses, or automatic tenant onboarding for the feature.
+This page is a **product preview, not release documentation for working public plugin functionality**. As of 15 November 2026, the opt-in workforce adapter has been tested locally outside the public repository. The released `rrglab/hermes-unlimited` core does **not** ship EmplAI/JACKETS integration, external model attestors, production trusted witnesses, or automatic tenant onboarding for the feature.
 
 The integration remains blocked from public functional release until:
 
@@ -29,4 +29,4 @@ The integration remains blocked from public functional release until:
 4. Public API, backwards compatibility, tenant opt-in, uninstallation, and the JustYou fail-closed boundary pass tests against the **exact** proposed public commit.
 5. A separate release decision is recorded and the approved public artifact is verified after publication.
 
-See [EmplAI](https://github.com/nsolland/emplai), [relAIon](https://github.com/nsolland/relaion), [JACKETS](https://github.com/nsolland/jackets), and the [workforce ownership map](https://github.com/nsolland/valo-core/blob/main/WORKFORCE_INTEGRATION_MAP.md).
+Qualification and developmental evidence are maintained outside this public core. See [the public Jackets project](https://github.com/rrglab/jackets) for the separately published mandate contract.
