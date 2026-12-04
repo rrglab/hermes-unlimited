@@ -1,0 +1,3 @@
+# Local public checks, not runtime plugin dependencies.
+cryptography>=41,<51
+pytest>=8,<10

@@ -1,22 +1,21 @@
-# Agent instructions — hermes-unlimited
+# Agent entry point: Hermes Unlimited
 
-Use this experimental Hermes plugin to manage AI-company services and requests. Start with the local tests, which do not require live customer identity. For native installation, use an existing Hermes Agent >=0.21.5. Git and Python 3 are required for the offline checks.
+This is the public beta plugin core, not a deployment or production authorization tool. Start with [README.md](README.md) and [plugin.yaml](plugin.yaml). Define the expected local test outcome and keep it separate from host execution.
 
-## Install and verify
+## Code map
 
-```sh
-git clone https://github.com/rrglab/hermes-unlimited.git
-cd hermes-unlimited
-python3 -m venv .venv
-. .venv/bin/activate
-python -m pip install 'cryptography>=41,<51'
-python -m unittest discover -s tests -v
-```
+- [`__init__.py`](./__init__.py): Hermes loads `register(ctx)`; status, company task/result and adapter discovery are registered here.
+- [`unlimited/tools.py`](unlimited/tools.py): company, service, oversight, memory, discovery and economic tool schemas and handlers.
+- [`unlimited/runtime.py`](unlimited/runtime.py): scoped company/service state and request intake; [`unlimited/hermes_kanban.py`](unlimited/hermes_kanban.py) is the tenant-board transport.
+- [`unlimited/justyou_host.py`](unlimited/justyou_host.py) and [`unlimited/authoritative_binding.py`](unlimited/authoritative_binding.py): trusted host integration and signed identity binding. Never make plugin settings the authority root.
+- [`adapters/community/`](adapters/community/README.md) contains catalog descriptors, not active provider connections; [`docs/`](docs/ARCHITECTURE.md) contains integration boundaries.
 
-**Install into Hermes (disabled first):** from an approved Hermes host, run `hermes plugins install rrglab/hermes-unlimited --no-enable` and review dependency consent; run `hermes plugins doctor`. To use identity-dependent tools, follow [Trusted profile setup](README.md#trusted-profile-setup) before enabling with `hermes plugins enable hermes-unlimited`. A trusted host resolver and scoped JustYou token are required; never bypass the authorization boundary. Tests may skip optional browser/live integrations. No live dispatch is proven by local tests.
+## Verify locally
 
-## Execution rules
+Use a clean, temporary checkout with Python 3.11 or newer. Install `requirements-test.txt` inside a virtual environment and run `python -m pytest -q tests`. Do not replace it with unittest discovery: some tests use pytest fixtures or parameterization. Report the exact commit, passed/skipped counts and the command. Do not enable browser, host or live tests implicitly. No GitHub Actions dependence, live provider calls, or production configuration changes are needed.
 
-- Read README.md and the supplied example before changing inputs.
-- Report the actual command, exit status, observed output and any skips or errors. Do not claim a result you have not observed.
-- Use an isolated working directory; never expose credentials or private inputs. Ask before enabling external effects or paid services.
+## Host inputs
+
+Offline tests require none of these values. Host-only settings: `HERMES_UNLIMITED_PROVIDER_ID`, `HERMES_UNLIMITED_TENANT_ID`, `HERMES_UNLIMITED_JUSTYOU_IDENTITY`, `HERMES_UNLIMITED_REGISTRY_DB`. Optional settings: `HERMES_UNLIMITED_HERMES_CLI`, `HERMES_UNLIMITED_JUSTYOU_REGISTRY_URL` (trusted loopback session validator only). `HERMES_UNLIMITED_COMFYUI_URL` is reserved for optional creative integration. Supply `HERMES_UNLIMITED_JUSTYOU_SESSION_TOKEN` only through the trusted Hermes profile secret store, never in files, logs or commits. See [host setup](docs/OPERATING.md#trusted-profile-setup).
+
+A verified identity does not authorize effects. Preserve fail-closed behavior, tenant-board isolation, and the beta.8 customer dispatch block. Do not change the upstream catalog, release tags, private deployments or spend controls from this repository without explicit authorization.
