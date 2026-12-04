@@ -4,13 +4,16 @@ A native [Hermes Agent](https://github.com/NousResearch/hermes-agent) plugin for
 
 **Status: `0.2.0-beta.8` experimental prerelease.** This repository is the official REHT Research Group public release home; it contains the bounded plugin core, not the private operating environment. New customer service requests remain blocked without separate trusted execution authorization. Identity is not authorization. No live payment settlement, independently verified customer fulfillment or production readiness is claimed.
 
+**Plugin · experimental beta, no production dispatch.** [Source refresh](https://github.com/rrglab/hermes-unlimited/releases/tag/source-v0.2.0-beta.8-r1) at `d7fd52b94c6f07981591cb8206393acea469e1e1`. [Local replay, no API key](https://github.com/rrglab/rrglab/blob/main/VERIFY.md#hermes-unlimited--test-the-public-beta).
+
 ## Start here
 
 Use Git and Python 3.11+ for local tests. No identity, live service or API credentials are required.
 
 ```sh
-git clone https://github.com/rrglab/hermes-unlimited.git
+git clone --branch source-v0.2.0-beta.8-r1 https://github.com/rrglab/hermes-unlimited.git
 cd hermes-unlimited
+test "$(git rev-parse HEAD)" = d7fd52b94c6f07981591cb8206393acea469e1e1
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements-test.txt
