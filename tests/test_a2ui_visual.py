@@ -61,7 +61,7 @@ class A2UIVisualRegression(unittest.TestCase):
         cls.playwright = sync_playwright().start()
         cls.browser = cls.playwright.chromium.launch(
             executable_path=shutil.which("chromium"),
-            headless=True, args=["--no-sandbox"],
+            headless=True, args=["--no-sandbox", "--disable-lcd-text"],
         )
         handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(ROOT))
         cls.server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
