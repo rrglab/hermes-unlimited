@@ -27,7 +27,7 @@ jobs:
           python -m pip install coverage==7.8.2
           python -m coverage run --branch -m pytest -q tests
           python -m coverage json -o "$RUNNER_TEMP/coverage.json"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: rrg-test-coverage
           path: ${{ runner.temp }}/coverage.json
@@ -44,7 +44,7 @@ jobs:
           python -m venv "$RUNNER_TEMP/rrg-auditor"
           "$RUNNER_TEMP/rrg-auditor/bin/python" -m pip install pip-audit==2.9.0
           python .rrg-audit-tool/scripts/audit_installed.py --auditor-python "$RUNNER_TEMP/rrg-auditor/bin/python" --output "$RUNNER_TEMP/python-audit.json"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
           name: rrg-python-dependency-audit
