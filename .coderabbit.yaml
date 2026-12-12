@@ -1,25 +1,55 @@
-language: "en-US"
+# CodeRabbit review policy; existing repository-specific review instructions retained.
+language: en-US
 reviews:
-  profile: "assertive"
+  profile: assertive
   request_changes_workflow: false
   high_level_summary: true
   auto_review:
     enabled: true
-    drafts: false
+    drafts: true
+    auto_incremental_review: true
+    auto_pause_after_reviewed_commits: 0
+    base_branches:
+    - .*
   path_instructions:
-    - path: "unlimited/**"
-      instructions: |
-        Review tenant and provider isolation, JustYou identity verification,
-        fail-closed behavior, duplicate request handling, and SQLite durability.
-        Do not suggest bypassing the trusted Hermes host or adding credentials.
-    - path: "tests/**"
-      instructions: |
-        Check that changes to authorization, tenant boundaries, and Kanban
-        dispatch have focused negative tests. Do not infer live production
-        execution from mocked or offline tests.
-    - path: "**/*"
-      instructions: |
-        This repository is the experimental public core only. Separately
-        licensed extensions and private customer data must stay out.
-        Local green tests are canonical; PR review is advisory, not proof
-        that the Hermes production worker or external effects are verified.
+  - path: unlimited/**
+    instructions: 'Review tenant and provider isolation, JustYou identity verification,
+
+      fail-closed behavior, duplicate request handling, and SQLite durability.
+
+      Do not suggest bypassing the trusted Hermes host or adding credentials.
+
+      '
+  - path: tests/**
+    instructions: 'Check that changes to authorization, tenant boundaries, and Kanban
+
+      dispatch have focused negative tests. Do not infer live production
+
+      execution from mocked or offline tests.
+
+      '
+  - path: '**/*'
+    instructions: 'This repository is the experimental public core only. Separately
+
+      licensed extensions and private customer data must stay out.
+
+      Local green tests are canonical; PR review is advisory, not proof
+
+      that the Hermes production worker or external effects are verified.
+
+      '
+  enable_prompt_for_ai_agents: true
+  review_status: true
+  auto_apply_labels: true
+  finishing_touches:
+    autofix:
+      enabled: true
+    unit_tests:
+      enabled: true
+    simplify:
+      enabled: true
+    fix_ci:
+      enabled: true
+    resolve_merge_conflict:
+      enabled: true
+inheritance: true
