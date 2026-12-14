@@ -51,4 +51,7 @@ These are declarations in [plugin.yaml](plugin.yaml), not a list of independentl
 - [Agent instructions](AGENTS.md)
 - [Host setup, release boundary and installation disclosures](docs/OPERATING.md)
 - [Architecture](docs/ARCHITECTURE.md) and [product direction](docs/PRODUCT_DIRECTION.md)
-- [Apache 2.0 license](LICENSE)
+- [RSAL 1.0 license](LICENSE) (source-available; legacy Apache rights retained)
+
+## Licensing (prospective)
+[RSAL 1.0](LICENSE): up to two commercial human users free; from the third a commercial license is required for RSAL-covered material. AI agents do not count. Prior Apache-2.0 grants and third-party terms remain valid. [Paid subscriptions](https://github.com/rrglab/rrglab/blob/main/COMMERCIAL-SUBSCRIPTION-POLICY.txt).
